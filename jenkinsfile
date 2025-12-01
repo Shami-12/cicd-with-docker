@@ -11,7 +11,7 @@ pipeline {
     stages {
         stage('Clone Repo'){
             steps{
-                git branch: 'main', url: 'https://github.com/Shami-12/cicd-pipeline'
+                git branch: 'main', url: 'https://github.com/Shami-12/cicd-with-docker.git'
             }
         }
 
@@ -39,7 +39,7 @@ pipeline {
             steps {
                emailext(
                 subject: "NestJS App Deployed Successfully on EC2!",
-                body: "Your Nest JS app is Deployed! http://13.61.141.213:${PORT}/",
+                body: "Your Nest JS app is Deployed! http://13.60.38.101:${PORT}/",
                 to: "${EMAIL}"
                )
             }
